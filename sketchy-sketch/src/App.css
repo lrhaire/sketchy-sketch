@@ -1,0 +1,368 @@
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+  gap: 1.5rem;
+  padding: 1.5rem;
+}
+
+.intro-panel,
+.canvas-panel {
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.12);
+  backdrop-filter: blur(18px);
+}
+
+.intro-panel {
+  padding: 2rem;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #2563eb;
+}
+
+.intro-panel h1 {
+  margin: 0.75rem 0 1rem;
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  line-height: 0.96;
+}
+
+.intro-copy {
+  margin: 0;
+  color: #475569;
+}
+
+.toolbar {
+  margin-top: 2rem;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.library-panel {
+  margin-top: 2rem;
+  display: grid;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.24);
+}
+
+.library-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.library-header h2,
+.saved-sketch h3 {
+  margin: 0;
+}
+
+.library-header p,
+.saved-sketch p,
+.empty-library {
+  margin: 0.35rem 0 0;
+  color: rgb(102, 110, 179);
+}
+
+.library-save-row {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.library-field {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.library-field span {
+  font-size: 0.95rem;
+}
+
+.library-field input {
+  width: 100%;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  border-radius: 14px;
+  padding: 0.85rem 1rem;
+  background: rgba(255, 255, 255, 0.9);
+  color: #0f172a;
+}
+
+.library-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.saved-sketch {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1rem;
+  border-radius: 18px;
+  background: rgba(226, 232, 240, 0.55);
+  border: 1px solid transparent;
+}
+
+.saved-sketch.active {
+  border-color: rgba(37, 99, 235, 0.35);
+  background: rgba(219, 234, 254, 0.6);
+}
+
+.saved-sketch-copy {
+  min-width: 0;
+}
+
+.saved-sketch-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.tool-group {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.tool-group span,
+.tool-group strong,
+.canvas-header p,
+.stroke-count,
+.tool-hint {
+  font-size: 0.95rem;
+}
+
+.segmented-control {
+  display: inline-flex;
+  gap: 0.35rem;
+  padding: 0.3rem;
+  border-radius: 999px;
+  background: #dbeafe;
+  width: fit-content;
+}
+
+.segment,
+.action-row button,
+.canvas-actions button,
+.library-header button,
+.saved-sketch-actions button,
+.library-save-row button {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.8rem 1.1rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  background: #e2e8f0;
+  color: #0f172a;
+  transition:
+    transform 160ms ease,
+    opacity 160ms ease,
+    background 160ms ease,
+    color 160ms ease;
+}
+
+.segment {
+  padding-inline: 1rem;
+  background: transparent;
+}
+
+.segment.active {
+  background: #2563eb;
+  color: #f8fafc;
+}
+
+.tool-group input[type='range'] {
+  width: 100%;
+  accent-color: #2563eb;
+}
+
+.palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.swatch {
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background: var(--swatch-color);
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    border-color 160ms ease,
+    opacity 160ms ease;
+}
+
+.swatch:hover:enabled {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.18);
+}
+
+.swatch.active {
+  border-color: #e2e8f0;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.28);
+}
+
+.swatch:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.tool-hint {
+  margin: 0;
+  color: #64748b;
+}
+
+.toggle-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: fit-content;
+  color: #334155;
+  font-size: 0.95rem;
+}
+
+.toggle-row input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: #2563eb;
+}
+
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.action-row button:hover:enabled,
+.canvas-actions button:hover:enabled,
+.library-header button:hover:enabled,
+.saved-sketch-actions button:hover:enabled,
+.library-save-row button:hover:enabled {
+  transform: translateY(-1px);
+  background: #cbd5e1;
+}
+
+.action-row button:disabled,
+.canvas-actions button:disabled,
+.library-header button:disabled,
+.saved-sketch-actions button:disabled,
+.library-save-row button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.primary-button,
+.segment.active:hover,
+.primary-button:hover:enabled {
+  background: #2563eb;
+  color: #f8fafc;
+}
+
+.primary-button:hover:enabled {
+  background: #1d4ed8;
+}
+
+.canvas-panel {
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 70vh;
+}
+
+.canvas-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 0.75rem 0.75rem 1rem;
+}
+
+.canvas-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.canvas-header p {
+  margin: 0.35rem 0 0;
+  color: #64748b;
+}
+
+.canvas-actions {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: end;
+}
+
+.stroke-count {
+  margin: 0;
+  white-space: nowrap;
+  color: #334155;
+}
+
+.canvas-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 480px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1.5px solid rgba(148, 163, 184, 0.35);
+  background:
+    linear-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.12) 1px, transparent 1px),
+    linear-gradient(135deg, #f8fbff 0%, #eef4ff 100%);
+  background-size: 24px 24px, 24px 24px, 100% 100%;
+}
+
+.canvas-wrap-plain {
+  background: linear-gradient(135deg, #f8fbff 0%, #eef4ff 100%);
+}
+
+.sketch-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.sketch-canvas.erasing {
+  cursor: cell;
+}
+
+@media (max-width: 900px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .canvas-panel {
+    min-height: 60vh;
+  }
+
+  .library-header,
+  .saved-sketch {
+    flex-direction: column;
+  }
+
+  .canvas-header {
+    flex-direction: column;
+  }
+
+  .canvas-actions {
+    justify-items: start;
+  }
+
+  .stroke-count {
+    white-space: normal;
+  }
+}
